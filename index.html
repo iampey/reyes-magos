@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Los Reyes vienen de camino 👑</title>
+<meta name="description" content="Toca la estrella y mira qué te traen">
+<meta name="theme-color" content="#0b2430">
+<meta property="og:title" content="Los Reyes vienen de camino 👑">
+<meta property="og:description" content="Toca la estrella y mira qué te traen ✨">
+<!-- Foto que enseña WhatsApp. Si cambias la web de sitio, cambia esta dirección -->
+<meta property="og:image" content="https://iampey.github.io/reyes-magos/portada.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<script>
+/* ====== LO QUE PUEDES CAMBIAR ====== */
+const CONFIG = {
+  // Vale o premio dentro del regalo. Vacío = solo felicitación.
+  // Ejemplo: '10% en tu próxima compra · hasta el 15 de enero'
+  premio: '',
+  // Patrocinador que sale abajo. Vacío = no sale nada.
+  patrocinador: '',          // Ejemplo: 'Pastelería Mireia'
+  patrocinadorEnlace: ''     // Ejemplo: 'https://...'
+};
+/* =================================== */
+</script>
+<style>
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#fff6e4;
+  background:linear-gradient(#071722 0,#0f3440 42%,#2c5a58 54%,#d98a4a 70%)}
+canvas,.dunas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.dunas{top:auto;bottom:0;height:44%}
+#escena{position:fixed;inset:0;width:min(100vw,440px);margin:auto}
+#texto{position:absolute;top:max(6vh,28px);left:20px;right:20px;text-align:center;z-index:4}
+h1{font:800 clamp(28px,8.5vw,40px)/1.1 Fraunces,Georgia,serif;text-wrap:balance}
+#texto p{margin-top:10px;font-size:17px;line-height:1.45;text-wrap:balance}
+#texto #firma{margin-top:4px;font:600 32px/1.2 Fraunces,Georgia,serif;color:#ffd479;overflow-wrap:anywhere}
+#texto>*{transition:opacity .6s}
+#premio{display:inline-block;margin-top:14px;padding:10px 16px;border:2px dashed #ffd479;border-radius:10px;font-weight:700}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffd479;outline-offset:3px}
+#estrella{position:absolute;left:50%;top:40%;width:110px;height:110px;margin:-55px;z-index:3;
+  transition:left 6s ease-in-out,top 6s ease-in-out}
+#estrella svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 16px #ffcf66);animation:late 1.6s ease-in-out infinite}
+#estrella.guia{left:82%;top:47%;pointer-events:none}
+@keyframes late{50%{transform:scale(1.14)}}
+#caravana,#regalo{position:absolute;bottom:max(27%,205px);z-index:2}
+#caravana{left:0;display:flex;transform:translateX(calc(-50vw - 290px));transition:transform 6.5s cubic-bezier(.3,.1,.4,1)}
+#caravana.llega{transform:none}
+#caravana svg{width:104px;height:112px;margin-right:-12px;overflow:visible}
+.anda .cuerpo{animation:bote .7s ease-in-out infinite}
+.anda .p1{animation:paso .7s ease-in-out infinite alternate}
+.anda .p2{animation:paso .7s ease-in-out infinite alternate-reverse}
+.p1,.p2{transform-origin:55px 68px}
+@keyframes bote{50%{transform:translateY(-3px)}}
+@keyframes paso{from{transform:skewX(9deg)}to{transform:skewX(-9deg)}}
+#regalo{right:12px;width:84px;height:92px;opacity:0;transform:scale(.3);transform-origin:50% 100%;transition:.6s cubic-bezier(.3,1.6,.5,1)}
+#regalo.ver{opacity:1;transform:none}
+#regalo.ver:not(.abierto){animation:tiembla 1.3s 1s infinite}
+#regalo svg{width:100%;height:100%;overflow:visible}
+#corona{transition:.9s .2s cubic-bezier(.3,1.5,.5,1);transform:translateY(16px) scale(.8);transform-origin:42px 60px}.abierto #corona{transform:translateY(-34px)}#tapa{transition:.8s cubic-bezier(.2,.8,.3,1)}
+.abierto #tapa{transform:translate(26px,-70px) rotate(50deg);opacity:0}
+@keyframes tiembla{0%,70%,100%{transform:none}78%{transform:rotate(-6deg)}86%{transform:rotate(6deg)}}
+#panel{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff8ec;color:#17383a;border-radius:22px 22px 0 0;
+  padding:16px 18px max(14px,env(safe-area-inset-bottom));text-align:center;transform:translateY(110%);visibility:hidden;transition:transform .7s,visibility .7s}
+#panel.ver{transform:none;visibility:visible}
+#panel label{display:block;font-weight:700;margin-bottom:10px}
+form{display:flex;gap:8px;max-width:420px;margin:auto}
+input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:2px solid #1c4a47;border-radius:12px;background:#fff;color:#17383a}
+form button{background:#c9410f;color:#fff;font-weight:700;padding:12px 18px;border-radius:12px}
+#aviso{font-size:14px;margin-top:8px;min-height:20px;overflow-wrap:anywhere}
+#patro{font-size:14px;margin-top:4px}#patro a{color:#1c4a47;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="cielo"></canvas>
+<svg class="dunas" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 10Q24 5 50 9T100 8V44H0Z" fill="#a85a35"/>
+  <path d="M0 19Q30 13 60 18T100 16V44H0Z" fill="#6d3529"/>
+  <path d="M0 33Q35 25 65 32T100 29V44H0Z" fill="#43211f"/>
+</svg>
+<main id="escena">
+  <div id="texto" aria-live="polite"><h1 id="titulo"></h1><p id="firma" hidden></p><p id="sub"></p><div id="premio" hidden></div></div>
+  <button id="estrella"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-46 7-9 44 0 7 9 0 46-7 9-44 0-7-9Z" fill="#ffd479"/><path d="M0-22 5-5 22 0 5 5 0 22-5 5-22 0-5-5Z" fill="#fffbe9" transform="rotate(45)"/></svg></button>
+  <div id="caravana" aria-hidden="true"></div>
+  <button id="regalo" disabled><svg viewBox="0 0 84 92" aria-hidden="true">
+    <path id="corona" d="M18 74 13 40 29 54 42 34 55 54 71 40 66 74Z" fill="#ffd479"/><rect x="8" y="38" width="68" height="54" rx="4" fill="#1c6a63"/><rect x="35" y="38" width="14" height="54" fill="#ffd479"/>
+    <g id="tapa"><rect x="3" y="25" width="78" height="17" rx="4" fill="#238379"/><rect x="35" y="25" width="14" height="17" fill="#ffd479"/>
+    <path d="M42 25C20 24 16 4 27 4S41 16 42 25C43 16 46 4 57 4S64 24 42 25Z" fill="none" stroke="#ffd479" stroke-width="6"/></g></svg></button>
+</main>
+<section id="panel"><label for="nombre" id="lNombre"></label>
+  <form><input id="nombre" maxlength="24" autocomplete="given-name" required><button id="enviar"></button></form>
+  <p id="aviso" role="status"></p><p id="patro" hidden></p></section>
+<script>
+const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
+const T={
+ es:{ini:n=>n?n+' te envía a los Reyes Magos':'Los Reyes Magos te están buscando',toca:'Toca la estrella para enseñarles el camino',
+  camino:'¡Ya vienen!',sigue:'Siguen tu estrella…',llegan:'¡Han llegado!',abre:'Toca el regalo para abrirlo',
+  fin:'¡¡¡Felices Fiestas!!!',deseo:'te desea que los Reyes te traigan todo lo que te mereces',solo:'Que los Reyes te traigan todo lo que te mereces',
+  faltan:d=>d>1?`Faltan ${d} noches para que lleguen`:d==1?'¡Llegan mañana por la noche!':'¡Llegan esta noche!',
+  tuyo:'Ahora envíalo tú, con tu nombre',ph:'Tu nombre',env:'Enviar',copiado:'Enlace copiado. Pégalo en WhatsApp.',
+  local:'Funcionará cuando la página esté publicada.',pat:'Con la colaboración de ',est:'Encender la estrella',reg:'Abrir el regalo'},
+ ca:{ini:n=>n?n+' t’envia els Reis Mags':'Els Reis Mags t’estan buscant',toca:'Toca l’estrella per ensenyar-los el camí',
+  camino:'Ja venen!',sigue:'Segueixen la teva estrella…',llegan:'Ja han arribat!',abre:'Toca el regal per obrir-lo',
+  fin:'Bones Festes!!!',deseo:'et desitja que els Reis et portin tot el que et mereixes',solo:'Que els Reis et portin tot el que et mereixes',
+  faltan:d=>d>1?`Falten ${d} nits perquè arribin`:d==1?'Arriben demà a la nit!':'Arriben aquesta nit!',
+  tuyo:'Ara envia-ho tu, amb el teu nom',ph:'El teu nom',env:'Enviar',copiado:'Enllaç copiat. Enganxa’l al WhatsApp.',
+  local:'Funcionarà quan la pàgina estigui publicada.',pat:'Amb la col·laboració de ',est:'Encendre l’estrella',reg:'Obrir el regal'}};
+const idioma=q.get('l')==='ca'?'ca':'es', t=T[idioma], de=(q.get('de')||'').trim().slice(0,24);
+document.documentElement.lang=idioma;
+const hoy=new Date(), dia0=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate());
+const noches=Math.round((new Date(hoy.getFullYear()+(hoy.getMonth()>5?1:0),0,5)-dia0)/864e5);
+const di=(a,b)=>{$('titulo').textContent=a;$('sub').textContent=b};
+di(t.ini(de),t.toca);
+$('estrella').setAttribute('aria-label',t.est);$('regalo').setAttribute('aria-label',t.reg);
+$('lNombre').textContent=t.tuyo;$('nombre').placeholder=t.ph;$('enviar').textContent=t.env;
+if(CONFIG.patrocinador){const a=document.createElement(CONFIG.patrocinadorEnlace?'a':'b');a.textContent=CONFIG.patrocinador;
+  if(CONFIG.patrocinadorEnlace){a.href=CONFIG.patrocinadorEnlace;a.target='_blank';a.rel='noopener sponsored'}
+  $('patro').append(t.pat,a);$('patro').hidden=false}
+
+const rey=(capa,cara,barba)=>`<svg viewBox="0 0 110 118"><g fill="none" stroke="#1d1214" stroke-width="5" stroke-linecap="round">
+<g class="p1"><path d="M32 72 29 115M72 72 75 115"/></g><g class="p2"><path d="M40 72 42 115M64 72 62 115"/></g></g>
+<g class="cuerpo"><path d="M22 68Q22 52 38 52Q50 38 62 52Q80 52 82 64Q90 62 90 44Q90 33 99 33Q109 34 108 40Q106 44 98 43Q98 76 78 79H34Q22 80 22 68Z" fill="#1d1214"/>
+<path d="M23 62Q15 68 18 82" stroke="#1d1214" stroke-width="3" fill="none"/>
+<path d="M50 20Q32 40 34 70Q50 76 66 70Q66 38 54 20Z" fill="${capa}"/><path d="M36 64Q50 70 66 64L66 70Q50 76 34 70Z" fill="#ffd479"/>
+<path d="M56 38 86 48" stroke="#ffd479" stroke-width="1.5"/><circle cx="53" cy="17" r="8" fill="${cara}"/><path d="M47 19Q53 33 61 19Q54 23 47 19Z" fill="${barba}"/>
+<path d="M44 12 43 0 49 6 53-2 57 6 63 0 62 12Z" fill="#ffd479"/></g></svg>`;
+$('caravana').innerHTML=rey('#e8521a','#7a4a30','#201512')+rey('#2f9489','#efc39c','#a5602c')+rey('#a93a55','#f0cba8','#f4efe6');
+
+// cielo y chispas
+const c=$('cielo'),x=c.getContext('2d'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,est=[],ch=[],guia=false;
+function mide(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+  est=Array.from({length:110},()=>[Math.random()*W,Math.random()*H*.55,Math.random()*1.3+.4,Math.random()*6])}
+mide();addEventListener('resize',mide);
+const chispa=(X,Y,v,col)=>{const a=Math.random()*6.28,s=Math.random()*v;ch.push({X,Y,a:Math.cos(a)*s,b:Math.sin(a)*s-v*.3,v:1,col})};
+(function pinta(ms){x.clearRect(0,0,W,H);x.fillStyle='#fff6e4';
+  for(const[e,f,r,o]of est){x.globalAlpha=quieto?.7:.45+.4*Math.sin(ms/700+o);x.beginPath();x.arc(e,f,r,0,7);x.fill()}
+  if(guia&&!quieto){const b=$('estrella').getBoundingClientRect();chispa(b.x+55,b.y+55,1.4,'#ffd479')}
+  ch=ch.filter(p=>p.v>0);for(const p of ch){p.X+=p.a;p.Y+=p.b;p.b+=.05;p.v-=.012;x.globalAlpha=Math.max(p.v,0);x.fillStyle=p.col;x.fillRect(p.X,p.Y,4,4)}
+  requestAnimationFrame(pinta)})(0);
+
+$('estrella').onclick=()=>{ $('estrella').disabled=true;$('estrella').classList.add('guia');guia=true;
+  $('caravana').classList.add('llega','anda');di(t.camino,t.sigue);
+  setTimeout(()=>{guia=false;$('caravana').classList.remove('anda');$('regalo').classList.add('ver');$('regalo').disabled=false;di(t.llegan,t.abre)},quieto?300:6600)};
+$('regalo').onclick=()=>{ $('regalo').disabled=true;$('regalo').classList.add('abierto');
+  const b=$('regalo').getBoundingClientRect();if(!quieto)for(let i=0;i<150;i++)chispa(b.x+42,b.y+30,8,['#ffd479','#e8521a','#7fd1c5','#fff6e4'][i%4]);
+  di(t.fin,de?t.deseo:t.solo);if(de){$('firma').textContent=de;$('firma').hidden=false}
+  if(CONFIG.premio){$('premio').textContent=CONFIG.premio;$('premio').hidden=false}
+  else if(noches>=0&&noches<20){$('premio').textContent=t.faltan(noches);$('premio').hidden=false}
+  setTimeout(()=>$('panel').classList.add('ver'),quieto?0:1800)};
+document.querySelector('form').onsubmit=async e=>{e.preventDefault();const n=$('nombre').value.trim();if(!n)return;
+  if(!location.protocol.startsWith('http')){$('aviso').textContent=t.local;return}
+  const u=location.origin+location.pathname+'?de='+encodeURIComponent(n)+(idioma==='ca'?'&l=ca':''), txt=t.ini(n)+' 👑✨';
+  if(navigator.share){try{await navigator.share({text:txt,url:u});return}catch(err){if(err.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(txt+' '+u);$('aviso').textContent=t.copiado}catch{$('aviso').textContent=u}};
+</script>
+</body>
+</html>
