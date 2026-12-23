@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Los Reyes vienen de camino 👑</title>
 <meta name="description" content="Enséñales el camino y abre tu regalo">
@@ -102,14 +103,14 @@ const T={
   fin:'¡¡¡Felices Fiestas!!!',deseo:'te desea que los Reyes te traigan todo lo que te mereces',solo:'Que los Reyes te traigan todo lo que te mereces',
   faltan:d=>d>1?`Faltan ${d} noches para que lleguen`:d==1?'¡Llegan mañana por la noche!':'¡Llegan esta noche!',
   msg:'Los Reyes ya vienen y traen algo para ti 👑\nEnséñales el camino 👇',
-  tuyo:'Ahora envíalo tú, con tu nombre',ph:'Tu nombre',env:'Enviar',copiado:'Enlace copiado. Pégalo en WhatsApp.',
+  tuyo:'Ahora envíalo tú, con tu nombre',ph:'Tu nombre',env:'WhatsApp',copiado:'Enlace copiado. Pégalo en WhatsApp.',
   local:'Funcionará cuando la página esté publicada.',pat:'Con la colaboración de ',est:'Encender la estrella',reg:'Abrir el regalo'},
  ca:{ini:n=>n?n+' t’envia els Reis Mags':'Els Reis Mags t’estan buscant',toca:'Toca l’estrella per ensenyar-los el camí',
   camino:'Ja venen!',sigue:'Segueixen la teva estrella…',llegan:'Ja han arribat!',abre:'Toca el regal per obrir-lo',
   fin:'Bones Festes!!!',deseo:'et desitja que els Reis et portin tot el que et mereixes',solo:'Que els Reis et portin tot el que et mereixes',
   faltan:d=>d>1?`Falten ${d} nits perquè arribin`:d==1?'Arriben demà a la nit!':'Arriben aquesta nit!',
   msg:'Els Reis ja venen i porten alguna cosa per a tu 👑\nEnsenya’ls el camí 👇',
-  tuyo:'Ara envia-ho tu, amb el teu nom',ph:'El teu nom',env:'Enviar',copiado:'Enllaç copiat. Enganxa’l al WhatsApp.',
+  tuyo:'Ara envia-ho tu, amb el teu nom',ph:'El teu nom',env:'WhatsApp',copiado:'Enllaç copiat. Enganxa’l al WhatsApp.',
   local:'Funcionarà quan la pàgina estigui publicada.',pat:'Amb la col·laboració de ',est:'Encendre l’estrella',reg:'Obrir el regal'}};
 const idioma=q.get('l')==='ca'?'ca':'es', t=T[idioma], suelto=[...q].find(([k,v])=>v===''&&k!=='de'&&k!=='l'), de=(q.get('de')||(suelto?suelto[0]:'')).trim().slice(0,24);
 document.documentElement.lang=idioma;
@@ -155,9 +156,8 @@ $('regalo').onclick=()=>{ $('regalo').disabled=true;$('regalo').classList.add('a
   setTimeout(()=>$('panel').classList.add('ver'),quieto?0:1800)};
 document.querySelector('form').onsubmit=async e=>{e.preventDefault();const n=$('nombre').value.trim();if(!n)return;
   if(!location.protocol.startsWith('http')){$('aviso').textContent=t.local;return}
-  const u=location.origin+location.pathname+'?'+encodeURIComponent(n)+(idioma==='ca'?'&l=ca':''), txt=t.msg;
-  if(navigator.share){try{await navigator.share({text:txt,url:u});return}catch(err){if(err.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(txt+'\n'+u);$('aviso').textContent=t.copiado}catch{$('aviso').textContent=u}};
+  const u=location.origin+location.pathname+'?'+encodeURIComponent(n)+(idioma==='ca'?'&l=ca':'');
+  const w='https://wa.me/?text='+encodeURIComponent(t.msg+'\n'+u);if(!window.open(w,'_blank'))location.href=w};
 </script>
 </body>
 </html>
